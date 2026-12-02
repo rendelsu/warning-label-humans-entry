@@ -5,8 +5,10 @@ process.umask(0o022);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const outFile = join(outDir, "entry.txt");
-const entry = "Warning: may leak emotions if shaken, ignored, or left on read.";
+const entry = "Warning: contains feelings; may leak under pressure, neglect, or being left on read.";
+
+const output = `${entry}\n`;
 
 mkdirSync(outDir, { recursive: true, mode: 0o755 });
-writeFileSync(outFile, entry + "\n", "utf8");
+writeFileSync(outFile, output, "utf8");
 chmodSync(outFile, 0o644);
